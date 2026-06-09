@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIAD HOST | تسجيل الدخول</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#070b18;--surface:#0f1730;--card:#131d3b;
+    --border:rgba(96,165,250,.2);--border-strong:rgba(96,165,250,.4);
+    --primary:#3b82f6;--accent:#06b6d4;--text:#e8eefc;--muted:#94a3b8;
+    --danger:#ef4444;--success:#10b981;
+    --grad:linear-gradient(135deg,#3b82f6 0%,#06b6d4 100%);
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Cairo','Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden;position:relative;}
+  .bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;}
+  .orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55;}
+  .orb-1{width:600px;height:600px;background:#1e40af;top:-200px;right:-200px;animation:f1 24s ease-in-out infinite;}
+  .orb-2{width:500px;height:500px;background:#0e7490;bottom:-150px;left:-150px;animation:f2 30s ease-in-out infinite;}
+  @keyframes f1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,80px) scale(1.1);}}
+  @keyframes f2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-60px,-80px) scale(1.15);}}
+  .bg-grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(96,165,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.05) 1px,transparent 1px);background-size:60px 60px;mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);}
+
+  .card{width:100%;max-width:460px;background:rgba(15,23,48,.85);backdrop-filter:blur(28px);border:1px solid var(--border);border-radius:24px;padding:38px 32px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(96,165,250,.05);}
+  .logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;}
+  .logo-icon{width:48px;height:48px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;box-shadow:0 12px 30px rgba(59,130,246,.5);}
+  .logo-text{font-family:'Inter',sans-serif;font-weight:800;font-size:1.4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px;}
+  h1{text-align:center;font-size:1.55rem;font-weight:800;margin:18px 0 6px;}
+  .sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:26px;}
+
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(7,11,24,.6);border:1px solid var(--border);border-radius:12px;padding:5px;margin-bottom:24px;}
+  .tab{padding:11px;text-align:center;cursor:pointer;border-radius:8px;font-weight:700;color:var(--muted);font-size:.9rem;transition:.25s;}
+  .tab.active{background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(59,130,246,.4);}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:7px;font-weight:600;}
+  .input-wrap{position:relative;}
+  .input-wrap i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;}
+  input{width:100%;padding:13px 42px 13px 14px;background:rgba(7,11,24,.6);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.92rem;transition:.2s;}
+  input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.15);background:rgba(7,11,24,.85);}
+
+  .btn-submit{width:100%;padding:14px;background:var(--grad);color:#fff;border:none;border-radius:11px;font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s;box-shadow:0 10px 30px rgba(59,130,246,.4);margin-top:8px;}
+  .btn-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 38px rgba(59,130,246,.55);}
+  .btn-submit:disabled{opacity:.7;cursor:not-allowed;}
+
+  .alert{padding:11px 14px;border-radius:10px;font-size:.85rem;margin-bottom:14px;display:none;align-items:center;gap:8px;}
+  .alert.show{display:flex;}
+  .alert.err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);color:#fca5a5;}
+  .alert.ok{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;}
+
+  .back{text-align:center;margin-top:22px;font-size:.85rem;color:var(--muted);}
+  .back a{color:#60a5fa;font-weight:600;text-decoration:none;}
+  .back a:hover{text-decoration:underline;}
+
+  .form{display:none;}
+  .form.active{display:block;animation:fade .3s;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  .spinner{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+  <div class="bg-grid"></div>
+
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+      <span class="logo-text">ZIAD HOST</span>
+    </div>
+    <h1 id="title">مرحباً بعودتك</h1>
+    <p class="sub" id="subtitle">سجّل دخولك للوصول إلى لوحة التحكم</p>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="login">تسجيل الدخول</div>
+      <div class="tab" data-tab="register">حساب جديد</div>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <form id="loginForm" class="form active">
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" name="email" required placeholder="you@example.com"></div>
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" name="password" required placeholder="••••••••"></div>
+      </div>
+      <button type="submit" class="btn-submit" id="loginBtn"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+    </form>
+
+    <form id="registerForm" class="form">
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" name="email" required placeholder="you@example.com"></div>
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" name="password" required minlength="4" placeholder="4 أحرف على الأقل"></div>
+      </div>
+      <button type="submit" class="btn-submit" id="regBtn"><i class="fas fa-user-plus"></i> إنشاء الحساب</button>
+    </form>
+
+    <div class="back"><a href="/welcome"><i class="fas fa-arrow-right"></i> العودة للصفحة الرئيسية</a></div>
+  </div>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const forms={login:document.getElementById('loginForm'),register:document.getElementById('registerForm')};
+const titleEl=document.getElementById('title'),subEl=document.getElementById('subtitle'),alertEl=document.getElementById('alert');
+
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');
+  Object.values(forms).forEach(f=>f.classList.remove('active'));
+  forms[t.dataset.tab].classList.add('active');
+  alertEl.classList.remove('show');
+  if(t.dataset.tab==='login'){titleEl.textContent='مرحباً بعودتك';subEl.textContent='سجّل دخولك للوصول إلى لوحة التحكم';}
+  else{titleEl.textContent='ابدأ رحلتك معنا';subEl.textContent='أنشئ حسابك مجاناً في ثوانٍ';}
+}));
+
+function showAlert(msg,type){alertEl.className='alert show '+(type==='ok'?'ok':'err');alertEl.innerHTML=`<i class="fas fa-${type==='ok'?'check-circle':'exclamation-circle'}"></i> ${msg}`;}
+function loading(btn,on,txt){if(on){btn.disabled=true;btn.dataset.orig=btn.innerHTML;btn.innerHTML='<span class="spinner"></span> '+txt;}else{btn.disabled=false;btn.innerHTML=btn.dataset.orig;}}
+
+forms.login.addEventListener('submit',async e=>{
+  e.preventDefault();const btn=document.getElementById('loginBtn');
+  const fd=Object.fromEntries(new FormData(e.target));
+  loading(btn,true,'جاري الدخول...');
+  try{
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fd)});
+    const d=await r.json();
+    if(d.success){showAlert('تم الدخول بنجاح، جاري التحويل...','ok');setTimeout(()=>location.href=d.redirect||'/dashboard',600);}
+    else{showAlert(d.message||'فشل الدخول','err');loading(btn,false);}
+  }catch(err){showAlert('خطأ في الاتصال','err');loading(btn,false);}
+});
+
+forms.register.addEventListener('submit',async e=>{
+  e.preventDefault();const btn=document.getElementById('regBtn');
+  const fd=Object.fromEntries(new FormData(e.target));
+  loading(btn,true,'جاري الإنشاء...');
+  try{
+    const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fd)});
+    const d=await r.json();
+    if(d.success){showAlert(d.message||'تم الإنشاء، سجّل دخولك الآن','ok');setTimeout(()=>{tabs[0].click();forms.login.querySelector('[name=email]').value=fd.email;},900);loading(btn,false);}
+    else{showAlert(d.message||'فشل الإنشاء','err');loading(btn,false);}
+  }catch(err){showAlert('خطأ في الاتصال','err');loading(btn,false);}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIAD HOST | منصة استضافة بايثون عالمية</title>
+<meta name="description" content="منصة استضافة بايثون احترافية. سيرفرات سريعة، تشغيل تلقائي، ولوحة تحكم متطورة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#070b18; --bg-2:#0b1124; --surface:#0f1730; --card:#131d3b;
+    --border:rgba(96,165,250,.18); --border-strong:rgba(96,165,250,.35);
+    --primary:#3b82f6; --primary-2:#2563eb; --accent:#06b6d4; --accent-2:#0ea5e9;
+    --text:#e8eefc; --muted:#94a3b8; --success:#10b981; --danger:#ef4444;
+    --grad:linear-gradient(135deg,#3b82f6 0%,#06b6d4 100%);
+    --grad-soft:linear-gradient(135deg,rgba(59,130,246,.15),rgba(6,182,212,.08));
+    --shadow:0 20px 50px -12px rgba(59,130,246,.35);
+  }
+  html,body{background:var(--bg);color:var(--text);font-family:'Cairo','Inter',sans-serif;overflow-x:hidden;line-height:1.6;}
+  a{text-decoration:none;color:inherit;}
+
+  /* ============= خلفية ============= */
+  .bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;}
+  .orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.5;}
+  .orb-1{width:600px;height:600px;background:#1e40af;top:-200px;right:-200px;animation:float1 25s ease-in-out infinite;}
+  .orb-2{width:500px;height:500px;background:#0e7490;bottom:-150px;left:-150px;animation:float2 30s ease-in-out infinite;}
+  .orb-3{width:400px;height:400px;background:#3b82f6;top:40%;left:40%;opacity:.3;animation:float1 35s ease-in-out infinite reverse;}
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,80px) scale(1.1);}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-60px,-80px) scale(1.15);}}
+  .bg-grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(96,165,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.05) 1px,transparent 1px);background-size:60px 60px;mask:radial-gradient(ellipse 90% 60% at 50% 30%,#000 30%,transparent 80%);}
+
+  /* ============= نافبار ============= */
+  .nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(24px);background:rgba(7,11,24,.7);border-bottom:1px solid var(--border);}
+  .nav-inner{max-width:1280px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;letter-spacing:.5px;}
+  .logo-icon{width:42px;height:42px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;box-shadow:0 8px 25px rgba(59,130,246,.5);}
+  .logo-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'Inter',sans-serif;font-weight:800;}
+  .nav-links{display:flex;gap:8px;align-items:center;}
+  .nav-links a{padding:8px 16px;font-size:.92rem;color:var(--muted);font-weight:600;border-radius:8px;transition:.2s;}
+  .nav-links a:hover{color:var(--text);background:rgba(96,165,250,.08);}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;font-family:inherit;font-size:.92rem;font-weight:700;border-radius:10px;cursor:pointer;transition:.2s;border:none;}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.4);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 35px rgba(59,130,246,.55);}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border-strong);}
+  .btn-ghost:hover{background:rgba(96,165,250,.08);border-color:var(--primary);}
+  .menu-btn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);width:42px;height:42px;border-radius:10px;cursor:pointer;}
+
+  /* ============= هيرو ============= */
+  .hero{padding:90px 28px 70px;max-width:1280px;margin:0 auto;text-align:center;}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:30px;background:rgba(59,130,246,.1);border:1px solid var(--border-strong);font-size:.82rem;color:#93c5fd;font-weight:600;margin-bottom:24px;}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 12px var(--success);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  h1.hero-title{font-size:clamp(2.4rem,5.5vw,4.5rem);font-weight:900;line-height:1.15;margin-bottom:22px;}
+  .gradient-text{background:linear-gradient(135deg,#60a5fa 0%,#06b6d4 50%,#3b82f6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.sub{font-size:1.15rem;color:var(--muted);max-width:680px;margin:0 auto 36px;line-height:1.7;}
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:50px;}
+  .btn-lg{padding:15px 32px;font-size:1rem;border-radius:12px;}
+  .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;max-width:760px;margin:0 auto;padding:28px;background:rgba(15,23,48,.5);border:1px solid var(--border);border-radius:20px;backdrop-filter:blur(20px);}
+  .stat-num{font-size:1.9rem;font-weight:800;color:#60a5fa;font-family:'Inter',sans-serif;}
+  .stat-lbl{font-size:.8rem;color:var(--muted);margin-top:4px;}
+
+  /* ============= مزايا ============= */
+  .section{padding:80px 28px;max-width:1280px;margin:0 auto;}
+  .section-head{text-align:center;margin-bottom:50px;}
+  .section-tag{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+  h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;margin-bottom:14px;}
+  .section-head p{color:var(--muted);max-width:580px;margin:0 auto;}
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;}
+  .feature{padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:18px;transition:.3s;}
+  .feature:hover{transform:translateY(-6px);border-color:var(--primary);box-shadow:var(--shadow);}
+  .feature-icon{width:54px;height:54px;border-radius:14px;background:var(--grad-soft);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#60a5fa;margin-bottom:18px;}
+  .feature h3{font-size:1.15rem;font-weight:700;margin-bottom:8px;}
+  .feature p{color:var(--muted);font-size:.92rem;}
+
+  /* ============= خطط ============= */
+  .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+  .plan{position:relative;padding:30px 24px;background:var(--surface);border:1px solid var(--border);border-radius:20px;transition:.3s;display:flex;flex-direction:column;}
+  .plan:hover{transform:translateY(-4px);border-color:var(--primary-2);}
+  .plan.popular{border-color:var(--primary);background:linear-gradient(180deg,rgba(59,130,246,.08),var(--surface));box-shadow:var(--shadow);}
+  .plan-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;padding:4px 16px;border-radius:30px;font-size:.72rem;font-weight:700;letter-spacing:1px;}
+  .plan-name{font-size:1.05rem;font-weight:700;margin-bottom:6px;}
+  .plan-price{display:flex;align-items:baseline;gap:6px;margin:12px 0 18px;}
+  .plan-price .num{font-size:2.2rem;font-weight:800;color:#60a5fa;font-family:'Inter',sans-serif;}
+  .plan-price .per{color:var(--muted);font-size:.85rem;}
+  .plan-feat{list-style:none;padding:0;margin:0 0 22px;flex:1;}
+  .plan-feat li{padding:7px 0;color:var(--muted);font-size:.88rem;display:flex;align-items:center;gap:8px;}
+  .plan-feat i{color:var(--success);font-size:.75rem;}
+
+  /* ============= فوتر ============= */
+  .footer{margin-top:80px;padding:30px 28px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.85rem;}
+
+  @media (max-width:768px){
+    .nav-links a:not(.btn){display:none;}
+    .menu-btn{display:flex;align-items:center;justify-content:center;}
+    .hero{padding:60px 20px 40px;}
+    .section{padding:50px 20px;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <div class="bg-grid"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+        <span class="logo-text">ZIAD HOST</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">المزايا</a>
+        <a href="#plans">الأسعار</a>
+        <a href="#why">لماذا نحن</a>
+        <a href="/login" class="btn btn-ghost"><i class="fas fa-sign-in-alt"></i> دخول</a>
+        <a href="/login" class="btn btn-primary">ابدأ مجاناً <i class="fas fa-arrow-left"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="badge"><span class="dot"></span> منصة استضافة بايثون من الجيل الجديد</div>
+    <h1 class="hero-title">استضف سيرفرات بايثون<br><span class="gradient-text">بسرعة الضوء وأمان عالمي</span></h1>
+    <p class="sub">شغّل بوتاتك، تطبيقاتك، وسكربتاتك على بنية تحتية موثوقة تعمل 24/7. لوحة تحكم متطورة، تشغيل تلقائي، ودعم فوري.</p>
+    <div class="hero-actions">
+      <a href="/login" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> ابدأ الآن مجاناً</a>
+      <a href="#plans" class="btn btn-ghost btn-lg"><i class="fas fa-tags"></i> شاهد الأسعار</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">99.9%</div><div class="stat-lbl">وقت تشغيل</div></div>
+      <div><div class="stat-num">15K+</div><div class="stat-lbl">سيرفر نشط</div></div>
+      <div><div class="stat-num">&lt;50ms</div><div class="stat-lbl">زمن استجابة</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-lbl">دعم فني</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <div class="section-tag">المزايا</div>
+      <h2>كل ما تحتاجه لإدارة سيرفراتك</h2>
+      <p>أدوات قوية وسهلة الاستخدام تجعل من تشغيل تطبيقات بايثون تجربة بسيطة وموثوقة.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature"><div class="feature-icon"><i class="fab fa-python"></i></div><h3>تشغيل بايثون فوري</h3><p>ارفع ملفاتك واضغط زر التشغيل. نظامنا يكتشف ملف البدء ويثبت المكتبات تلقائياً.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fas fa-shield-halved"></i></div><h3>أمان مؤسسي</h3><p>جلسات مشفرة، عزل كامل بين السيرفرات، ومفاتيح API احترافية لكل حساب.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fas fa-bolt"></i></div><h3>تشغيل تلقائي 24/7</h3><p>نظام مراقبة ذكي يعيد تشغيل سيرفرك تلقائياً عند توقفه. صفر انقطاع.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fas fa-folder-tree"></i></div><h3>إدارة ملفات كاملة</h3><p>محرر كود مدمج، رفع متعدد، فك ZIP، إعادة تسمية، وحذف بنقرة واحدة.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fab fa-telegram"></i></div><h3>تحكم من تليجرام</h3><p>تحكم في سيرفراتك من بوت تليجرام رسمي. شغّل، أوقف، وراقب من أي مكان.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fas fa-chart-line"></i></div><h3>سجلات وإحصائيات</h3><p>سجلات لحظية، استهلاك الذاكرة، ومدة التشغيل بدقة عالية.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fas fa-globe"></i></div><h3>منافذ عامة</h3><p>كل سيرفر يحصل على منفذ عام يمكن الوصول إليه من أي مكان في العالم.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fas fa-headset"></i></div><h3>دعم بالعربية</h3><p>فريق دعم عربي محترف متاح على مدار الساعة لمساعدتك في أي مشكلة.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="section-head">
+      <div class="section-tag">الأسعار</div>
+      <h2>خطط تناسب الجميع</h2>
+      <p>ابدأ مجاناً، وقم بالترقية في أي وقت. بدون عقود طويلة، يمكنك الإلغاء متى شئت.</p>
+    </div>
+    <div class="plans-grid" id="plansList">
+      <div class="plan"><div class="plan-name">🆓 المجانية</div><div class="plan-price"><span class="num">$0</span><span class="per">/ شهر</span></div><ul class="plan-feat"><li><i class="fas fa-check"></i> سيرفر واحد</li><li><i class="fas fa-check"></i> 100MB تخزين</li><li><i class="fas fa-check"></i> 256MB RAM</li><li><i class="fas fa-check"></i> دعم أساسي</li></ul><a href="/login" class="btn btn-ghost" style="width:100%;justify-content:center;">ابدأ مجاناً</a></div>
+      <div class="plan"><div class="plan-name">⭐ الانطلاقة</div><div class="plan-price"><span class="num">$3</span><span class="per">/ شهر</span></div><ul class="plan-feat"><li><i class="fas fa-check"></i> 3 سيرفرات</li><li><i class="fas fa-check"></i> 500MB تخزين</li><li><i class="fas fa-check"></i> 512MB RAM</li><li><i class="fas fa-check"></i> دعم سريع</li></ul><a href="/login" class="btn btn-ghost" style="width:100%;justify-content:center;">ابدأ الآن</a></div>
+      <div class="plan popular"><div class="plan-tag">الأكثر شعبية</div><div class="plan-name">🚀 الاحترافية</div><div class="plan-price"><span class="num">$8</span><span class="per">/ شهر</span></div><ul class="plan-feat"><li><i class="fas fa-check"></i> 8 سيرفرات</li><li><i class="fas fa-check"></i> 2GB تخزين</li><li><i class="fas fa-check"></i> 1GB RAM</li><li><i class="fas fa-check"></i> دعم أولوية</li></ul><a href="/login" class="btn btn-primary" style="width:100%;justify-content:center;">احصل عليها</a></div>
+      <div class="plan"><div class="plan-name">💎 الأعمال</div><div class="plan-price"><span class="num">$19</span><span class="per">/ شهر</span></div><ul class="plan-feat"><li><i class="fas fa-check"></i> 20 سيرفر</li><li><i class="fas fa-check"></i> 8GB تخزين</li><li><i class="fas fa-check"></i> 2GB RAM</li><li><i class="fas fa-check"></i> دعم 24/7</li></ul><a href="/login" class="btn btn-ghost" style="width:100%;justify-content:center;">اختر الأعمال</a></div>
+      <div class="plan"><div class="plan-name">👑 الأسطورية</div><div class="plan-price"><span class="num">$39</span><span class="per">/ شهر</span></div><ul class="plan-feat"><li><i class="fas fa-check"></i> سيرفرات غير محدودة</li><li><i class="fas fa-check"></i> 25GB تخزين</li><li><i class="fas fa-check"></i> 4GB RAM</li><li><i class="fas fa-check"></i> دعم VIP</li></ul><a href="/login" class="btn btn-ghost" style="width:100%;justify-content:center;">احصل على VIP</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="section-head">
+      <div class="section-tag">لماذا ZIAD HOST</div>
+      <h2>ثقة آلاف المطورين حول العالم</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature"><div class="feature-icon"><i class="fas fa-server"></i></div><h3>بنية تحتية قوية</h3><p>خوادم متعددة في مناطق جغرافية مختلفة لضمان أعلى أداء وموثوقية.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fas fa-clock"></i></div><h3>إعداد في دقيقة</h3><p>أنشئ حسابك وشغّل أول سيرفر في أقل من 60 ثانية، بدون تعقيدات.</p></div>
+      <div class="feature"><div class="feature-icon"><i class="fas fa-money-bill-wave"></i></div><h3>أسعار شفافة</h3><p>بدون رسوم مخفية، بدون عقود. ادفع فقط مقابل ما تستخدمه.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 ZIAD HOST · جميع الحقوق محفوظة · صُمم بحب في الوطن العربي 🌍
+  </footer>
+</body>
+</html>

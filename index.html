@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIAD HOST | لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#070b18;--surface:#0f1730;--card:#131d3b;--card-hi:#1a2752;
+    --border:rgba(96,165,250,.18);--border-strong:rgba(96,165,250,.4);
+    --primary:#3b82f6;--primary-2:#2563eb;--accent:#06b6d4;
+    --text:#e8eefc;--muted:#94a3b8;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;
+    --grad:linear-gradient(135deg,#3b82f6 0%,#06b6d4 100%);
+    --grad-soft:linear-gradient(135deg,rgba(59,130,246,.15),rgba(6,182,212,.08));
+  }
+  html,body{background:var(--bg);color:var(--text);font-family:'Cairo','Inter',sans-serif;min-height:100vh;}
+  .bg-orbs{position:fixed;inset:0;z-index:-2;}
+  .orb{position:absolute;border-radius:50%;filter:blur(140px);opacity:.4;}
+  .orb-1{width:500px;height:500px;background:#1e40af;top:-150px;right:-100px;}
+  .orb-2{width:400px;height:400px;background:#0e7490;bottom:-100px;left:-100px;}
+  .bg-grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(96,165,250,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.04) 1px,transparent 1px);background-size:60px 60px;mask:radial-gradient(ellipse at top,#000 30%,transparent 80%);}
+
+  /* نافبار */
+  .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px);background:rgba(7,11,24,.75);border-bottom:1px solid var(--border);}
+  .nav-inner{max-width:1400px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;}
+  .logo-icon{width:40px;height:40px;border-radius:11px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(59,130,246,.4);}
+  .logo-text{font-family:'Inter',sans-serif;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .nav-right{display:flex;gap:10px;align-items:center;}
+  .pill{padding:6px 13px;border-radius:30px;background:rgba(59,130,246,.12);border:1px solid var(--border-strong);font-size:.78rem;color:#93c5fd;font-weight:600;display:inline-flex;gap:6px;align-items:center;}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;font-family:inherit;font-size:.85rem;font-weight:600;border-radius:9px;cursor:pointer;border:none;transition:.2s;}
+  .btn-primary{background:var(--grad);color:#fff;}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(59,130,246,.4);}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border-strong);}
+  .btn-ghost:hover{background:rgba(96,165,250,.08);}
+  .btn-danger{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.35);}
+  .btn-danger:hover{background:rgba(239,68,68,.2);}
+  .btn-success{background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.35);}
+  .btn-success:hover{background:rgba(16,185,129,.2);}
+  .btn-warn{background:rgba(245,158,11,.12);color:#fcd34d;border:1px solid rgba(245,158,11,.35);}
+  .btn-sm{padding:6px 12px;font-size:.78rem;}
+
+  /* تخطيط */
+  .wrap{max-width:1400px;margin:0 auto;padding:24px;}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px;}
+  .stat{padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:flex;gap:14px;align-items:center;}
+  .stat-icon{width:48px;height:48px;border-radius:12px;background:var(--grad-soft);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;color:#60a5fa;font-size:1.15rem;flex-shrink:0;}
+  .stat-val{font-size:1.4rem;font-weight:800;color:var(--text);font-family:'Inter',sans-serif;}
+  .stat-lbl{font-size:.78rem;color:var(--muted);}
+
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:22px;}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+  .panel-title{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:10px;}
+  .panel-title i{color:#60a5fa;}
+
+  /* بطاقات السيرفرات */
+  .servers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;}
+  .srv-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;transition:.25s;display:flex;flex-direction:column;}
+  .srv-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:0 12px 30px rgba(0,0,0,.3);}
+  .srv-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:10px;}
+  .srv-name{font-weight:700;font-size:1rem;}
+  .srv-sub{font-size:.78rem;color:var(--muted);margin-top:3px;}
+  .status{padding:3px 10px;border-radius:30px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+  .status.running{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.4);}
+  .status.stopped{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4);}
+  .srv-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:rgba(7,11,24,.6);border-radius:10px;margin-bottom:12px;font-size:.78rem;}
+  .meta-row{color:var(--muted);}
+  .meta-row b{color:var(--text);display:block;font-weight:600;font-family:'Inter',sans-serif;margin-top:2px;}
+  .srv-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .srv-actions .btn{flex:1;justify-content:center;min-width:0;}
+
+  /* مودال */
+  .modal{position:fixed;inset:0;background:rgba(7,11,24,.85);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;}
+  .modal.open{display:flex;}
+  .modal-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;width:100%;max-width:780px;max-height:90vh;overflow-y:auto;animation:slide .3s;}
+  @keyframes slide{from{opacity:0;transform:translateY(20px) scale(.97);}to{opacity:1;transform:none;}}
+  .modal-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);z-index:5;}
+  .modal-head h3{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:10px;}
+  .modal-head h3 i{color:#60a5fa;}
+  .modal-close{background:transparent;border:none;color:var(--muted);cursor:pointer;width:34px;height:34px;border-radius:8px;font-size:1.05rem;}
+  .modal-close:hover{background:rgba(239,68,68,.15);color:#fca5a5;}
+  .modal-body{padding:24px;}
+
+  /* خطوات إنشاء */
+  .stepper{display:flex;align-items:center;gap:8px;margin-bottom:24px;font-size:.82rem;color:var(--muted);}
+  .step{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:30px;background:rgba(7,11,24,.6);border:1px solid var(--border);}
+  .step.active{background:var(--grad);color:#fff;border-color:transparent;}
+  .step.done{color:#6ee7b7;border-color:rgba(16,185,129,.4);}
+  .step-arrow{color:var(--muted);}
+
+  /* بطاقات الخطط */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+  .plan-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:.2s;position:relative;}
+  .plan-card:hover{border-color:var(--primary);transform:translateY(-2px);}
+  .plan-card.selected{border-color:var(--primary);background:linear-gradient(180deg,rgba(59,130,246,.12),var(--card));box-shadow:0 0 0 3px rgba(59,130,246,.2);}
+  .plan-card.popular::before{content:'الأكثر شعبية';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;padding:2px 10px;border-radius:20px;font-size:.62rem;font-weight:700;}
+  .plan-card.locked{opacity:.55;cursor:not-allowed;}
+  .plan-card.locked::after{content:'\f023';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;top:10px;left:10px;color:var(--muted);}
+  .plan-name{font-weight:700;font-size:.95rem;margin-bottom:6px;}
+  .plan-price{font-size:1.5rem;font-weight:800;color:#60a5fa;font-family:'Inter',sans-serif;}
+  .plan-price small{font-size:.7rem;color:var(--muted);font-weight:500;}
+  .plan-specs{margin-top:10px;font-size:.75rem;color:var(--muted);line-height:1.7;}
+  .plan-specs div{display:flex;align-items:center;gap:6px;}
+  .plan-specs i{color:#06b6d4;font-size:.65rem;}
+
+  /* حقول */
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;font-weight:600;}
+  input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;padding:11px 13px;background:rgba(7,11,24,.6);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:inherit;font-size:.9rem;}
+  textarea{font-family:'JetBrains Mono',monospace;min-height:300px;resize:vertical;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.15);}
+  .modal-foot{padding:18px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;position:sticky;bottom:0;background:var(--surface);}
+
+  /* فارغ */
+  .empty{text-align:center;padding:50px 20px;color:var(--muted);}
+  .empty i{font-size:3rem;color:#3b82f6;opacity:.4;margin-bottom:14px;}
+  .empty h3{color:var(--text);font-size:1.1rem;margin-bottom:6px;}
+
+  /* اشعارات */
+  .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border-strong);padding:12px 20px;border-radius:11px;color:var(--text);box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;gap:10px;font-size:.88rem;animation:tdown .3s;}
+  .toast.ok{border-color:rgba(16,185,129,.4);}
+  .toast.err{border-color:rgba(239,68,68,.4);}
+  @keyframes tdown{from{opacity:0;transform:translate(-50%,-20px);}to{opacity:1;transform:translateX(-50%);}}
+
+  /* وحدة الكونسول */
+  .console{background:#020617;border:1px solid var(--border);border-radius:10px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#86efac;max-height:420px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;}
+  .console.errors{color:#fca5a5;}
+
+  /* قائمة ملفات */
+  .file-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(7,11,24,.5);border:1px solid var(--border);border-radius:9px;margin-bottom:6px;cursor:pointer;transition:.15s;}
+  .file-row:hover{background:rgba(59,130,246,.08);border-color:var(--border-strong);}
+  .file-row i.fa-file,.file-row i.fa-folder,.file-row i.fa-file-zipper{color:#60a5fa;width:18px;}
+  .file-name{flex:1;font-size:.87rem;}
+  .file-meta{font-size:.72rem;color:var(--muted);}
+  .file-acts{display:flex;gap:5px;}
+  .icon-btn{background:transparent;border:1px solid var(--border);color:var(--muted);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:.75rem;}
+  .icon-btn:hover{background:rgba(96,165,250,.1);color:var(--text);}
+  .icon-btn.danger:hover{background:rgba(239,68,68,.15);color:#fca5a5;border-color:rgba(239,68,68,.4);}
+
+  .tabs-h{display:flex;gap:6px;background:rgba(7,11,24,.6);padding:5px;border-radius:11px;margin-bottom:14px;border:1px solid var(--border);}
+  .tab-h{flex:1;padding:9px;text-align:center;border-radius:8px;cursor:pointer;font-weight:600;color:var(--muted);font-size:.85rem;}
+  .tab-h.active{background:var(--grad);color:#fff;}
+  .tab-pane{display:none;}
+  .tab-pane.active{display:block;}
+
+  @media (max-width:640px){
+    .wrap{padding:14px;}
+    .panel{padding:16px;}
+    .nav-inner{padding:12px 16px;}
+    .pill{display:none;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+  <div class="bg-grid"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+        <span class="logo-text">ZIAD HOST</span>
+      </div>
+      <div class="nav-right">
+        <span class="pill" id="userEmail"><i class="fas fa-user-circle"></i> ...</span>
+        <span class="pill" id="userPlan"><i class="fas fa-crown"></i> ...</span>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('upgradeModal');loadUpgradePlans()"><i class="fas fa-arrow-up-right-dots"></i> ترقية</button>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('apiModal')"><i class="fas fa-key"></i> API</button>
+        <button class="btn btn-danger btn-sm" onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <!-- إحصاءات -->
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-icon"><i class="fas fa-server"></i></div><div><div class="stat-val" id="sUsed">0/0</div><div class="stat-lbl">السيرفرات المستخدمة</div></div></div>
+      <div class="stat"><div class="stat-icon"><i class="fas fa-hard-drive"></i></div><div><div class="stat-val" id="sDisk">0 MB</div><div class="stat-lbl">المساحة المستهلكة</div></div></div>
+      <div class="stat"><div class="stat-icon"><i class="fas fa-microchip"></i></div><div><div class="stat-val" id="sCpu">0%</div><div class="stat-lbl">CPU النظام</div></div></div>
+      <div class="stat"><div class="stat-icon"><i class="fas fa-memory"></i></div><div><div class="stat-val" id="sMem">0%</div><div class="stat-lbl">ذاكرة النظام</div></div></div>
+    </div>
+
+    <!-- السيرفرات -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><i class="fas fa-cubes"></i> سيرفراتي</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="loadServers()"><i class="fas fa-rotate"></i> تحديث</button>
+          <button class="btn btn-primary" onclick="openCreateModal()"><i class="fas fa-plus"></i> إنشاء سيرفر جديد</button>
+        </div>
+      </div>
+      <div id="serversList" class="servers-grid"></div>
+    </div>
+
+    <!-- تليجرام -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><i class="fab fa-telegram"></i> ربط تليجرام</div>
+      </div>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px;">اربط معرّف تليجرام لتلقي إشعارات وتحكم سيرفراتك من البوت.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input type="text" id="tgId" placeholder="معرّف تليجرام (مثال: 123456789)" style="flex:1;min-width:200px;">
+        <button class="btn btn-primary" onclick="linkTelegram()"><i class="fas fa-link"></i> ربط</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال إنشاء سيرفر -->
+  <div class="modal" id="createModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-rocket"></i> إنشاء سيرفر جديد</h3>
+        <button class="modal-close" onclick="closeModal('createModal')"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <!-- خطوة 1: اختيار الخطة -->
+        <div id="step1">
+          <div class="stepper">
+            <div class="step active"><i class="fas fa-1"></i> اختر الخطة</div>
+            <i class="fas fa-arrow-left step-arrow"></i>
+            <div class="step">معلومات السيرفر</div>
+          </div>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:18px;">اختر الموارد المناسبة لسيرفرك. كل سيرفر مستقل بخطته الخاصة.</p>
+          <div class="plans" id="planCards"></div>
+        </div>
+        <!-- خطوة 2: اسم السيرفر -->
+        <div id="step2" style="display:none;">
+          <div class="stepper">
+            <div class="step done"><i class="fas fa-check"></i> الخطة</div>
+            <i class="fas fa-arrow-left step-arrow"></i>
+            <div class="step active"><i class="fas fa-2"></i> معلومات السيرفر</div>
+          </div>
+          <div id="selectedPlanSummary" style="padding:14px;background:rgba(59,130,246,.08);border:1px solid var(--border-strong);border-radius:11px;margin-bottom:18px;font-size:.88rem;"></div>
+          <div class="field">
+            <label>اسم السيرفر</label>
+            <input type="text" id="newSrvName" placeholder="مثال: my-telegram-bot" autocomplete="off">
+          </div>
+          <p style="font-size:.78rem;color:var(--muted);">سيتم تخصيص منفذ تلقائياً، ويمكنك رفع ملفاتك بعد الإنشاء.</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="backBtn" onclick="gotoStep(1)" style="display:none;"><i class="fas fa-arrow-right"></i> رجوع</button>
+        <div style="margin-right:auto;"></div>
+        <button class="btn btn-ghost" onclick="closeModal('createModal')">إلغاء</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="gotoStep(2)" disabled><i class="fas fa-arrow-left"></i> التالي</button>
+        <button class="btn btn-primary" id="createBtn" onclick="createServer()" style="display:none;"><i class="fas fa-rocket"></i> أنشئ السيرفر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال إدارة السيرفر -->
+  <div class="modal" id="srvModal">
+    <div class="modal-box" style="max-width:980px;">
+      <div class="modal-head">
+        <h3><i class="fas fa-gear"></i> <span id="srvModalTitle">إدارة السيرفر</span></h3>
+        <button class="modal-close" onclick="closeModal('srvModal');stopPolling()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs-h">
+          <div class="tab-h active" data-pane="paneConsole"><i class="fas fa-terminal"></i> الكونسول</div>
+          <div class="tab-h" data-pane="paneFiles"><i class="fas fa-folder-open"></i> الملفات</div>
+          <div class="tab-h" data-pane="paneEditor"><i class="fas fa-pen-to-square"></i> المحرر</div>
+          <div class="tab-h" data-pane="paneErrors"><i class="fas fa-triangle-exclamation"></i> الأخطاء</div>
+        </div>
+
+        <div id="paneConsole" class="tab-pane active">
+          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <span class="pill" id="srvStat"><i class="fas fa-circle"></i> ...</span>
+            <span class="pill" id="srvPort"><i class="fas fa-plug"></i> ...</span>
+            <span class="pill" id="srvMem"><i class="fas fa-memory"></i> ...</span>
+            <span class="pill" id="srvUp"><i class="fas fa-clock"></i> ...</span>
+          </div>
+          <div class="console" id="consoleOut"></div>
+        </div>
+
+        <div id="paneFiles" class="tab-pane">
+          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('upInput').click()"><i class="fas fa-upload"></i> رفع ملفات</button>
+            <input type="file" id="upInput" multiple style="display:none;" onchange="uploadFiles(this.files)">
+            <button class="btn btn-ghost btn-sm" onclick="newFilePrompt()"><i class="fas fa-file-circle-plus"></i> ملف جديد</button>
+            <button class="btn btn-ghost btn-sm" onclick="loadFiles()"><i class="fas fa-rotate"></i> تحديث</button>
+            <button class="btn btn-success btn-sm" onclick="installDeps()"><i class="fas fa-box"></i> تثبيت requirements.txt</button>
+          </div>
+          <div id="filesList"></div>
+        </div>
+
+        <div id="paneEditor" class="tab-pane">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+            <span id="editFileName" style="color:var(--muted);font-size:.85rem;">اختر ملفاً من تبويب الملفات</span>
+            <button class="btn btn-success btn-sm" onclick="saveFile()" id="saveBtn" disabled><i class="fas fa-floppy-disk"></i> حفظ</button>
+            <button class="btn btn-warn btn-sm" onclick="setStartup()" id="startBtn" disabled><i class="fas fa-play"></i> اجعله ملف التشغيل</button>
+          </div>
+          <textarea id="editor" placeholder="محتوى الملف..."></textarea>
+        </div>
+
+        <div id="paneErrors" class="tab-pane">
+          <div class="console errors" id="errorsOut">لا توجد أخطاء</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-success btn-sm" onclick="srvAction('start')"><i class="fas fa-play"></i> تشغيل</button>
+        <button class="btn btn-warn btn-sm" onclick="srvAction('restart')"><i class="fas fa-rotate"></i> إعادة</button>
+        <button class="btn btn-danger btn-sm" onclick="srvAction('stop')"><i class="fas fa-stop"></i> إيقاف</button>
+        <div style="margin-right:auto;"></div>
+        <button class="btn btn-danger btn-sm" onclick="deleteSrv()"><i class="fas fa-trash"></i> حذف السيرفر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال API -->
+  <div class="modal" id="apiModal">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <h3><i class="fas fa-key"></i> مفتاح API</h3>
+        <button class="modal-close" onclick="closeModal('apiModal')"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px;">استخدم مفتاح API للتحكم في حسابك من بوت تليجرام أو من خلال طلبات HTTP خارجية.</p>
+        <div class="field">
+          <label>مفتاحك الحالي</label>
+          <input type="text" id="apiKeyOut" readonly placeholder="لم يُنشأ بعد">
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="createApiKey()"><i class="fas fa-arrows-rotate"></i> إنشاء / تجديد المفتاح</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال الترقية -->
+  <div class="modal" id="upgradeModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-arrow-up-right-dots"></i> ترقية الحساب</h3>
+        <button class="modal-close" onclick="closeModal('upgradeModal')"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:18px;">اختر الخطة التي تناسب احتياجاتك. يمكنك التغيير في أي وقت.</p>
+        <div class="plans" id="upgradePlans"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+let plansData={},selectedPlanId=null,currentUser=null,currentFolder=null,currentFile=null,pollTimer=null;
+
+function toast(msg,type='ok'){
+  const t=document.createElement('div');
+  t.className='toast '+type;
+  t.innerHTML=`<i class="fas fa-${type==='ok'?'check-circle':'exclamation-circle'}"></i> ${msg}`;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),3000);
+}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+async function api(url,opts){
+  try{const r=await fetch(url,opts);return await r.json();}
+  catch(e){return {success:false,message:'خطأ في الاتصال'};}
+}
+
+async function init(){
+  const u=await api('/api/current_user');
+  if(!u.success){location.href='/login';return;}
+  currentUser=u;
+  document.getElementById('userEmail').innerHTML=`<i class="fas fa-user-circle"></i> ${u.email}`;
+  const p=await api('/api/plans');
+  if(p.success){plansData=p.plans;const cur=plansData[u.plan]||{name:u.plan};
+    document.getElementById('userPlan').innerHTML=`<i class="fas fa-crown"></i> ${cur.name||u.plan}`;}
+  loadServers();loadMetrics();setInterval(loadMetrics,8000);
+}
+
+async function loadMetrics(){
+  const m=await api('/api/system/metrics');
+  if(m.cpu!==undefined){
+    document.getElementById('sCpu').textContent=Math.round(m.cpu)+'%';
+    document.getElementById('sMem').textContent=Math.round(m.memory)+'%';
+  }
+}
+
+async function loadServers(){
+  const list=document.getElementById('serversList');
+  list.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;"><i class="fas fa-spinner fa-spin"></i> جاري التحميل...</div>';
+  const d=await api('/api/servers');
+  if(!d.success){location.href='/login';return;}
+  document.getElementById('sUsed').textContent=`${d.stats.used}/${d.stats.total}`;
+  document.getElementById('sDisk').textContent=d.stats.disk_used+' MB';
+  if(d.servers.length===0){
+    list.innerHTML=`<div class="empty" style="grid-column:1/-1;"><i class="fas fa-server"></i><h3>لا يوجد سيرفرات بعد</h3><p>اضغط "إنشاء سيرفر جديد" لبدء أول سيرفر لك.</p></div>`;
+    return;
+  }
+  list.innerHTML=d.servers.map(s=>{
+    const plan=plansData[s.plan]||{name:s.plan};
+    const running=s.status==='Running';
+    return `<div class="srv-card">
+      <div class="srv-top">
+        <div><div class="srv-name">${s.title}</div><div class="srv-sub"><i class="fab fa-python"></i> ${plan.name||s.plan}</div></div>
+        <span class="status ${running?'running':'stopped'}">${running?'يعمل':'متوقف'}</span>
+      </div>
+      <div class="srv-meta">
+        <div class="meta-row">المنفذ <b>${s.port}</b></div>
+        <div class="meta-row">التشغيل <b>${s.uptime}</b></div>
+        <div class="meta-row">RAM <b>${s.ram_limit}MB</b></div>
+        <div class="meta-row">المساحة <b>${s.disk_used}/${(s.storage_limit/1024).toFixed(0)}MB</b></div>
+      </div>
+      <div class="srv-actions">
+        <button class="btn btn-primary btn-sm" onclick="openServer('${s.folder}','${s.title.replace(/'/g,"")}')"><i class="fas fa-gear"></i> إدارة</button>
+        ${running?`<button class="btn btn-danger btn-sm" onclick="quickAction('${s.folder}','stop')"><i class="fas fa-stop"></i></button>`:`<button class="btn btn-success btn-sm" onclick="quickAction('${s.folder}','start')"><i class="fas fa-play"></i></button>`}
+        <button class="btn btn-warn btn-sm" onclick="quickAction('${s.folder}','restart')"><i class="fas fa-rotate"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function quickAction(folder,action){
+  const r=await api(`/api/server/action/${folder}/${action}`,{method:'POST'});
+  toast(r.message||(r.success?'تم':'فشل'),r.success?'ok':'err');
+  loadServers();
+}
+
+/* ============ إنشاء سيرفر ============ */
+async function openCreateModal(){
+  selectedPlanId=null;
+  document.getElementById('step1').style.display='block';
+  document.getElementById('step2').style.display='none';
+  document.getElementById('backBtn').style.display='none';
+  document.getElementById('nextBtn').style.display='inline-flex';
+  document.getElementById('nextBtn').disabled=true;
+  document.getElementById('createBtn').style.display='none';
+  document.getElementById('newSrvName').value='';
+  if(Object.keys(plansData).length===0){const p=await api('/api/plans');if(p.success)plansData=p.plans;}
+  renderPlanCards();
+  openModal('createModal');
+}
+
+function renderPlanCards(){
+  const box=document.getElementById('planCards');
+  const myPlan=currentUser.plan;
+  const ranks=['free','starter','pro','business','ultimate'];
+  const myRank=ranks.indexOf(myPlan);
+  box.innerHTML=Object.entries(plansData).map(([id,p])=>{
+    const rank=ranks.indexOf(id);
+    const locked=rank>myRank&&rank!==-1;
+    return `<div class="plan-card ${p.popular?'popular':''} ${locked?'locked':''}" data-id="${id}" onclick="${locked?`toast('هذه الخطة تتطلب ترقية حسابك','err')`:`selectPlan('${id}')`}">
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-price">$${p.price}<small>/شهر</small></div>
+      <div class="plan-specs">
+        <div><i class="fas fa-circle"></i> ${(p.storage/1024).toFixed(0)}MB تخزين</div>
+        <div><i class="fas fa-circle"></i> ${p.ram}MB RAM</div>
+        <div><i class="fas fa-circle"></i> ${p.cpu} CPU</div>
+        <div><i class="fas fa-circle"></i> ${p.max_servers===99?'غير محدود':p.max_servers+' سيرفر'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectPlan(id){
+  selectedPlanId=id;
+  document.querySelectorAll('#planCards .plan-card').forEach(c=>c.classList.toggle('selected',c.dataset.id===id));
+  document.getElementById('nextBtn').disabled=false;
+}
+
+function gotoStep(n){
+  if(n===2){
+    if(!selectedPlanId)return;
+    const p=plansData[selectedPlanId];
+    document.getElementById('selectedPlanSummary').innerHTML=`<b>الخطة المختارة:</b> ${p.name} · ${p.ram}MB RAM · ${(p.storage/1024).toFixed(0)}MB تخزين · $${p.price}/شهر`;
+    document.getElementById('step1').style.display='none';
+    document.getElementById('step2').style.display='block';
+    document.getElementById('backBtn').style.display='inline-flex';
+    document.getElementById('nextBtn').style.display='none';
+    document.getElementById('createBtn').style.display='inline-flex';
+    setTimeout(()=>document.getElementById('newSrvName').focus(),100);
+  }else{
+    document.getElementById('step1').style.display='block';
+    document.getElementById('step2').style.display='none';
+    document.getElementById('backBtn').style.display='none';
+    document.getElementById('nextBtn').style.display='inline-flex';
+    document.getElementById('createBtn').style.display='none';
+  }
+}
+
+async function createServer(){
+  const name=document.getElementById('newSrvName').value.trim();
+  if(!name){toast('أدخل اسم السيرفر','err');return;}
+  const btn=document.getElementById('createBtn');btn.disabled=true;
+  const r=await api('/api/server/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,plan_id:selectedPlanId})});
+  btn.disabled=false;
+  toast(r.message||(r.success?'تم':'فشل'),r.success?'ok':'err');
+  if(r.success){closeModal('createModal');loadServers();}
+}
+
+/* ============ إدارة سيرفر ============ */
+function openServer(folder,name){
+  currentFolder=folder;currentFile=null;
+  document.getElementById('srvModalTitle').textContent=name;
+  document.getElementById('editor').value='';
+  document.getElementById('editFileName').textContent='اختر ملفاً';
+  document.getElementById('saveBtn').disabled=true;
+  document.getElementById('startBtn').disabled=true;
+  document.querySelectorAll('.tab-h').forEach(t=>t.classList.toggle('active',t.dataset.pane==='paneConsole'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.id==='paneConsole'));
+  openModal('srvModal');
+  refreshStats();startPolling();
+}
+
+document.querySelectorAll('.tab-h').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-h').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.id===t.dataset.pane));
+  if(t.dataset.pane==='paneFiles')loadFiles();
+}));
+
+function startPolling(){stopPolling();pollTimer=setInterval(refreshStats,4000);}
+function stopPolling(){if(pollTimer)clearInterval(pollTimer);pollTimer=null;}
+
+async function refreshStats(){
+  if(!currentFolder)return;
+  const d=await api(`/api/server/stats/${currentFolder}`);
+  if(!d.success)return;
+  const running=d.status==='Running';
+  document.getElementById('srvStat').innerHTML=`<i class="fas fa-circle" style="color:${running?'#10b981':'#ef4444'}"></i> ${running?'يعمل':'متوقف'}`;
+  document.getElementById('srvPort').innerHTML=`<i class="fas fa-plug"></i> ${d.port}`;
+  document.getElementById('srvMem').innerHTML=`<i class="fas fa-memory"></i> ${d.mem}`;
+  document.getElementById('srvUp').innerHTML=`<i class="fas fa-clock"></i> ${d.uptime}`;
+  const out=document.getElementById('consoleOut');const errOut=document.getElementById('errorsOut');
+  const wasBottom=Math.abs(out.scrollHeight-out.clientHeight-out.scrollTop)<30;
+  out.textContent=d.logs||'لا توجد مخرجات';
+  if(wasBottom)out.scrollTop=out.scrollHeight;
+  errOut.textContent=d.errors||'لا توجد أخطاء';
+}
+
+async function srvAction(action){
+  if(!currentFolder)return;
+  const r=await api(`/api/server/action/${currentFolder}/${action}`,{method:'POST'});
+  toast(r.message||(r.success?'تم':'فشل'),r.success?'ok':'err');
+  setTimeout(refreshStats,500);loadServers();
+}
+
+async function deleteSrv(){
+  if(!currentFolder||!confirm('تأكيد حذف السيرفر؟ سيتم حذف جميع ملفاته نهائياً.'))return;
+  const r=await api(`/api/server/action/${currentFolder}/delete`,{method:'POST'});
+  toast(r.message||'تم الحذف',r.success?'ok':'err');
+  if(r.success){closeModal('srvModal');stopPolling();loadServers();}
+}
+
+async function loadFiles(){
+  const box=document.getElementById('filesList');box.innerHTML='<div style="text-align:center;color:var(--muted);padding:20px;"><i class="fas fa-spinner fa-spin"></i></div>';
+  const r=await fetch(`/api/files/list/${currentFolder}`);const files=await r.json();
+  if(!files.length){box.innerHTML='<div class="empty"><i class="fas fa-folder-open"></i><h3>لا توجد ملفات</h3><p>ارفع ملفات .py لبدء التشغيل.</p></div>';return;}
+  box.innerHTML=files.map(f=>{
+    const icon=f.is_dir?'fa-folder':(f.is_zip?'fa-file-zipper':'fa-file');
+    return `<div class="file-row">
+      <i class="fas ${icon}"></i>
+      <div class="file-name" onclick="${f.is_dir?'':`editFile('${f.name.replace(/'/g,"\\'")}')`}" style="cursor:${f.is_dir?'default':'pointer'};">${f.name}</div>
+      <div class="file-meta">${f.size} · ${f.modified}</div>
+      <div class="file-acts">
+        ${f.is_zip?`<button class="icon-btn" title="فك ضغط" onclick="unzipFile('${f.name.replace(/'/g,"\\'")}')"><i class="fas fa-box-open"></i></button>`:''}
+        ${!f.is_dir?`<button class="icon-btn" title="إعادة تسمية" onclick="renameFile('${f.name.replace(/'/g,"\\'")}')"><i class="fas fa-pen"></i></button>`:''}
+        <button class="icon-btn danger" title="حذف" onclick="deleteFile('${f.name.replace(/'/g,"\\'")}')"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function editFile(name){
+  currentFile=name;
+  document.getElementById('editFileName').innerHTML=`<i class="fas fa-file"></i> ${name}`;
+  const r=await fetch(`/api/files/content/${currentFolder}/${encodeURIComponent(name)}`);
+  const d=await r.json();
+  document.getElementById('editor').value=d.content||'';
+  document.getElementById('saveBtn').disabled=false;
+  document.getElementById('startBtn').disabled=!name.endsWith('.py');
+  document.querySelector('.tab-h[data-pane=paneEditor]').click();
+}
+
+async function saveFile(){
+  if(!currentFile)return;
+  const r=await api(`/api/files/save/${currentFolder}/${encodeURIComponent(currentFile)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:document.getElementById('editor').value})});
+  toast(r.message||'تم',r.success?'ok':'err');
+}
+
+async function setStartup(){
+  if(!currentFile)return;
+  const r=await api(`/api/server/set-startup/${currentFolder}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:currentFile})});
+  toast(r.message||'تم',r.success?'ok':'err');
+}
+
+async function uploadFiles(files){
+  if(!files.length)return;
+  const fd=new FormData();[...files].forEach(f=>fd.append('files[]',f));
+  toast('جاري الرفع...');
+  const r=await fetch(`/api/files/upload/${currentFolder}`,{method:'POST',body:fd});
+  const d=await r.json();toast(d.message||'تم',d.success?'ok':'err');loadFiles();
+}
+
+async function newFilePrompt(){
+  const name=prompt('اسم الملف الجديد (مثال: main.py):');
+  if(!name)return;
+  const r=await api(`/api/files/create/${currentFolder}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:name,content:''})});
+  toast(r.message||'تم',r.success?'ok':'err');loadFiles();
+}
+
+async function renameFile(name){
+  const nn=prompt('الاسم الجديد:',name);if(!nn||nn===name)return;
+  const r=await api(`/api/files/rename/${currentFolder}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_name:name,new_name:nn})});
+  toast(r.message||'تم',r.success?'ok':'err');loadFiles();
+}
+
+async function unzipFile(name){
+  const r=await api(`/api/files/unzip/${currentFolder}/${encodeURIComponent(name)}`,{method:'POST'});
+  toast(r.message||'تم',r.success?'ok':'err');loadFiles();
+}
+
+async function deleteFile(name){
+  if(!confirm(`حذف ${name}؟`))return;
+  const r=await api(`/api/files/delete/${currentFolder}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({names:[name]})});
+  toast(r.message||'تم',r.success?'ok':'err');loadFiles();
+}
+
+async function installDeps(){
+  const r=await api(`/api/server/install/${currentFolder}`,{method:'POST'});
+  toast(r.message||'تم',r.success?'ok':'err');
+}
+
+/* ============ API & تليجرام ============ */
+async function createApiKey(){
+  const r=await api('/api/create_api_key',{method:'POST'});
+  if(r.success){document.getElementById('apiKeyOut').value=r.api_key;toast('تم إنشاء المفتاح','ok');}
+  else toast(r.message||'فشل','err');
+}
+async function linkTelegram(){
+  const id=document.getElementById('tgId').value.trim();
+  if(!id){toast('أدخل المعرّف','err');return;}
+  const r=await api('/api/link_telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({telegram_id:id})});
+  toast(r.message||'تم',r.success?'ok':'err');
+}
+
+/* ============ الترقية ============ */
+async function loadUpgradePlans(){
+  if(Object.keys(plansData).length===0){const p=await api('/api/plans');if(p.success)plansData=p.plans;}
+  const box=document.getElementById('upgradePlans');
+  box.innerHTML=Object.entries(plansData).map(([id,p])=>`
+    <div class="plan-card ${p.popular?'popular':''} ${currentUser.plan===id?'selected':''}">
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-price">$${p.price}<small>/شهر</small></div>
+      <div class="plan-specs">
+        <div><i class="fas fa-circle"></i> ${(p.storage/1024).toFixed(0)}MB تخزين</div>
+        <div><i class="fas fa-circle"></i> ${p.ram}MB RAM</div>
+        <div><i class="fas fa-circle"></i> ${p.cpu} CPU</div>
+        <div><i class="fas fa-circle"></i> ${p.max_servers===99?'غير محدود':p.max_servers+' سيرفر'}</div>
+      </div>
+      <button class="btn ${currentUser.plan===id?'btn-ghost':'btn-primary'} btn-sm" style="width:100%;justify-content:center;margin-top:12px;" ${currentUser.plan===id?'disabled':''} onclick="upgrade('${id}')">${currentUser.plan===id?'خطتك الحالية':'اختر هذه الخطة'}</button>
+    </div>
+  `).join('');
+}
+
+async function upgrade(id){
+  const r=await api('/api/user/upgrade',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan_id:id})});
+  toast(r.message||'تم',r.success?'ok':'err');
+  if(r.success){currentUser.plan=id;const cur=plansData[id];document.getElementById('userPlan').innerHTML=`<i class="fas fa-crown"></i> ${cur.name}`;loadUpgradePlans();loadServers();}
+}
+
+async function logout(){await api('/api/logout',{method:'POST'});location.href='/login';}
+
+init();
+</script>
+</body>
+</html>
